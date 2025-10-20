@@ -1,4 +1,3 @@
-
 import type React from 'react';
 
 export enum Screen {
@@ -6,7 +5,6 @@ export enum Screen {
   Categories,
   Game,
   Leaderboard,
-  DailyChallenge,
 }
 
 export type Message = {
@@ -30,10 +28,9 @@ export type Category = {
 };
 
 export type Question = {
-    question: string;
-}
-
-export type ValidationResult = {
-    isCorrect: boolean;
-    explanation: string;
-}
+  question: string;
+  answer: string;
+  explanation: string;
+  category: string;
+  difficulty: 'easy' | 'medium' | 'hard';
+};

@@ -1,4 +1,3 @@
-
 import React, { useState, useCallback } from 'react';
 import Header from './components/Header';
 import HomeScreen from './components/HomeScreen';
@@ -9,6 +8,8 @@ import { useTheme } from './hooks/useTheme';
 import type { Category } from './types';
 import { Screen } from './types';
 import { CATEGORIES } from './constants';
+import { LightbulbIcon } from './components/icons/LightbulbIcon';
+
 
 const App: React.FC = () => {
   const [theme, toggleTheme] = useTheme();
@@ -17,6 +18,17 @@ const App: React.FC = () => {
 
   const handleSelectCategory = useCallback((category: Category) => {
     setSelectedCategory(category);
+    setCurrentScreen(Screen.Game);
+  }, []);
+
+  const handleStartDailyChallenge = useCallback(() => {
+    const dailyChallengeCategory: Category = {
+      id: 'daily_challenge',
+      name: 'Daily Challenge',
+      description: 'Five random questions from all categories.',
+      icon: LightbulbIcon,
+    };
+    setSelectedCategory(dailyChallengeCategory);
     setCurrentScreen(Screen.Game);
   }, []);
 
@@ -30,7 +42,7 @@ const App: React.FC = () => {
         return <LeaderboardScreen onBack={() => setCurrentScreen(Screen.Home)} />;
       case Screen.Home:
       default:
-        return <HomeScreen setScreen={setCurrentScreen} />;
+        return <HomeScreen onSetScreen={setCurrentScreen} onStartDailyChallenge={handleStartDailyChallenge} />;
     }
   };
 
