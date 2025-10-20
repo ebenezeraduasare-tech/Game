@@ -1,0 +1,5 @@
+{
+  "name": "MindSprint",
+  "description": "A dynamic text adventure game that challenges users with brain teasers, logic puzzles, riddles, and trivia, powered by the Gemini API.",
+  "requestFramePermissions": []
+}
